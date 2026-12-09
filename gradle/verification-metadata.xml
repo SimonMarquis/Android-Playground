@@ -420,8 +420,8 @@
             <pgp value="31BAE2E51D95E0F8AD9B7BCC40A3C4432BD7308C"/>
          </artifact>
       </component>
-      <component group="com.gradle" name="develocity-gradle-plugin" version="4.6.1">
-         <artifact name="develocity-gradle-plugin-4.6.1.jar">
+      <component group="com.gradle" name="develocity-gradle-plugin" version="4.6.2">
+         <artifact name="develocity-gradle-plugin-4.6.2.jar">
             <pgp value="E2879931BCA1A42E55F2D64DD9B2DFBD9F3298BA"/>
          </artifact>
       </component>
