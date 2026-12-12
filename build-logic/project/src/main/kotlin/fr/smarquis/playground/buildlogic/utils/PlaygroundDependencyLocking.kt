@@ -6,6 +6,7 @@ import fr.smarquis.playground.buildlogic.playground
 import org.gradle.api.Project
 import org.gradle.api.artifacts.dsl.LockMode
 import org.gradle.api.logging.Logging
+import org.gradle.language.base.plugins.LifecycleBasePlugin
 
 /**
  * Configures Gradle [Dependency Locking](https://docs.gradle.org/current/userguide/dependency_locking.html) for Android Application modules.
@@ -45,6 +46,8 @@ internal object PlaygroundDependencyLocking {
         // Expose task to update lock files.
         this@PlaygroundDependencyLocking.logger.debug("{} Creating $TASK_NAME task for project '{}'", LOG, this)
         tasks.register(TASK_NAME) {
+            group = LifecycleBasePlugin.VERIFICATION_GROUP
+            description = "Updates dependency lock files (requires --write-locks)."
             notCompatibleWithConfigurationCache("This task relies on --write-locks which is not compatible with configuration cache.")
             doFirst {
                 require(isWriteDependencyLocks) { "Dependency locking must be run with the `--write-locks` flag!" }
