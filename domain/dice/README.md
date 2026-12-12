@@ -1,4 +1,4 @@
-# `:domain:dice`
+# `:domain-dice`
 
 <!--region graph-->
 > [!TIP]
@@ -13,7 +13,7 @@ config:
 graph TB
   subgraph :domain [domain]
     direction TB
-    :domain:dice[dice]:::jvm
+    :domain-dice[dice]:::jvm
   end
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;

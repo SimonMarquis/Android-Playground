@@ -1,4 +1,4 @@
-# `:core:android`
+# `:core-android`
 
 <!--region graph-->
 > [!TIP]
@@ -13,11 +13,11 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:android[android]:::android-library
-    :core:di[di]:::jvm
+    :core-android[android]:::android-library
+    :core-di[di]:::jvm
   end
 
-  :core:android -.-> :core:di
+  :core-android -.-> :core-di
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;
 classDef android-library fill:#3BD482,stroke:#fff,stroke-width:2px,color:#fff;

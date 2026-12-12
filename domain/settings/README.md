@@ -1,4 +1,4 @@
-# `:domain:settings`
+# `:domain-settings`
 
 <!--region graph-->
 > [!TIP]
@@ -13,7 +13,7 @@ config:
 graph TB
   subgraph :domain [domain]
     direction TB
-    :domain:settings[settings]:::jvm
+    :domain-settings[settings]:::jvm
   end
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;

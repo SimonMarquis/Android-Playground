@@ -6,7 +6,7 @@ playground {
         dependencies {
             api(libs.androidx.datastore.core)
             implementation(libs.kotlinx.coroutines.core)
-            implementation(project(":core:di"))
+            implementation(project(":core-di"))
             testFixturesApi(libs.androidx.datastore.core)
         }
     }

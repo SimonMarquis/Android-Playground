@@ -12,6 +12,7 @@ import fr.smarquis.playground.buildlogic.libs
 import fr.smarquis.playground.buildlogic.playground
 import fr.smarquis.playground.buildlogic.versions
 import org.gradle.api.Project
+import org.gradle.api.logging.Logging
 import org.gradle.language.base.plugins.LifecycleBasePlugin
 
 /**
@@ -20,6 +21,8 @@ import org.gradle.language.base.plugins.LifecycleBasePlugin
 internal object PlaygroundLint {
     private const val CI_LINT_TASK_NAME = "ciLint"
     private const val LOG = "PlaygroundLint:"
+
+    private val logger = Logging.getLogger(PlaygroundLint::class.java)
 
     fun configureSubproject(project: Project) = with(project) {
         pluginManager.withPlugin("com.android.base") {
@@ -35,7 +38,7 @@ internal object PlaygroundLint {
     }
 
     private fun Project.createJvmCiLintTask() {
-        logger.debug("{} Creating CI lint tasks for project '{}'", LOG, this)
+        this@PlaygroundLint.logger.debug("{} Creating CI lint tasks for project '{}'", LOG, this)
 
         val lint = "lint"
         registerCiLintTask(name = "lintDebug", dependency = lint, disabled = true)
@@ -47,7 +50,7 @@ internal object PlaygroundLint {
 
     private fun Project.createAndroidCiLintTask() = androidExtension.finalizeDsl { extension ->
         val variant = playground().ciLintVariant.get().capitalized()
-        logger.debug("{} Creating CI lint tasks for project '{}' and variant '{}'", LOG, this, variant)
+        this@PlaygroundLint.logger.debug("{} Creating CI lint tasks for project '{}' and variant '{}'", LOG, this, variant)
         configureLintTask(extension.lint)
         val ciLint = registerCiLintTask(name = CI_LINT_TASK_NAME, dependency = "lint${variant}")
         PlaygroundGlobalCi.addToGlobalCi(project, ciLint)

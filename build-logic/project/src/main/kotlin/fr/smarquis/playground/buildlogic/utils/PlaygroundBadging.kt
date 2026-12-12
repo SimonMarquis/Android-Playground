@@ -17,6 +17,7 @@ import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.logging.Logging
 import org.gradle.api.problems.Problems
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
@@ -43,6 +44,8 @@ import kotlin.text.RegexOption.MULTILINE
 internal object PlaygroundBadging {
     private const val CI_BADGING_TASK_NAME = "ciBadging"
     private const val LOG = "PlaygroundBadging:"
+
+    private val logger = Logging.getLogger(PlaygroundBadging::class.java)
 
     fun configureRootProject(project: Project): TaskProvider<Task> =
         project.tasks.register(CI_BADGING_TASK_NAME) {
@@ -85,7 +88,7 @@ internal object PlaygroundBadging {
         }
 
         if (variant.name == properties.ciBadgingVariant.get()) {
-            logger.debug("{} Creating CI Badging tasks for project '{}' and variant '{}'", LOG, this, variant.name)
+            this@PlaygroundBadging.logger.debug("{} Creating CI Badging tasks for project '{}' and variant '{}'", LOG, this, variant.name)
             tasks.register(CI_BADGING_TASK_NAME) {
                 group = VERIFICATION_GROUP
                 dependsOn(checkBadgingTask)

@@ -1,4 +1,4 @@
-# `:feature:licenses`
+# `:feature-licenses`
 
 <!--region graph-->
 > [!TIP]
@@ -13,29 +13,29 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:di[di]:::jvm
-    :core:ui[ui]:::android-library
-    :core:utils[utils]:::jvm
+    :core-di[di]:::jvm
+    :core-ui[ui]:::android-library
+    :core-utils[utils]:::jvm
   end
-  subgraph :feature:licenses [licenses]
+  subgraph :feature-licenses [licenses]
     direction TB
-    :feature:licenses:impl[impl]:::android-library
+    :feature-licenses-impl[impl]:::android-library
   end
   subgraph :domain [domain]
     direction TB
-    :domain:licenses[licenses]:::jvm
+    :domain-licenses[licenses]:::jvm
   end
   subgraph :feature [feature]
     direction TB
-    :feature:licenses[licenses]:::jvm
+    :feature-licenses[licenses]:::jvm
   end
 
-  :core:utils -.-> :core:di
-  :feature:licenses:impl -.-> :core:di
-  :feature:licenses:impl -.-> :core:ui
-  :feature:licenses:impl -.-> :core:utils
-  :feature:licenses:impl ---> :domain:licenses
-  :feature:licenses:impl ---> :feature:licenses
+  :core-utils -.-> :core-di
+  :feature-licenses-impl -.-> :core-di
+  :feature-licenses-impl -.-> :core-ui
+  :feature-licenses-impl -.-> :core-utils
+  :feature-licenses-impl ---> :domain-licenses
+  :feature-licenses-impl ---> :feature-licenses
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;
 classDef android-library fill:#3BD482,stroke:#fff,stroke-width:2px,color:#fff;

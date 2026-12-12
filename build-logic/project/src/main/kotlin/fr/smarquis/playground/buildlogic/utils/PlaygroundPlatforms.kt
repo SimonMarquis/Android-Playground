@@ -5,6 +5,7 @@ import fr.smarquis.playground.buildlogic.isJavaPlatform
 import fr.smarquis.playground.buildlogic.libs
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.gradle.api.logging.Logging
 import kotlin.text.RegexOption.IGNORE_CASE
 
 /**
@@ -12,17 +13,19 @@ import kotlin.text.RegexOption.IGNORE_CASE
  */
 internal object PlaygroundPlatforms {
 
+    private val logger = Logging.getLogger(PlaygroundPlatforms::class.java)
+
     private fun Project.platform() = dependencyFactory.createProjectDependency(":platform")
 
     fun logBillOfMaterials(project: Project) {
         val boms = project.libs.boms
-        project.logger.lifecycle("📋 ${boms.size} BOMs\n${boms.joinToString("\n") { "- " + it.get().toString() }}")
+        logger.lifecycle("📋 ${boms.size} BOMs\n${boms.joinToString("\n") { "- " + it.get().toString() }}")
     }
 
     fun configurePlatformProject(project: Project) {
         require(project.isJavaPlatform) { "⚠️ Platform project expected, but got $project" }
         for (catalog in project.extensions.getByType<VersionCatalogsExtension>()) {
-            project.logger.lifecycle("🔗 ${catalog.libraryAliases.size} api constraints from ${catalog.name} ")
+            logger.lifecycle("🔗 ${catalog.libraryAliases.size} api constraints from ${catalog.name} ")
             project.dependencies.constraints {
                 for (alias in catalog.libraryAliases) {
                     add("api", catalog.findLibrary(alias).get())
