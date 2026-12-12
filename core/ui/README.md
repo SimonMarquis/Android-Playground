@@ -1,4 +1,4 @@
-# `:core:ui`
+# `:core-ui`
 
 <!--region graph-->
 > [!TIP]
@@ -13,7 +13,7 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:ui[ui]:::android-library
+    :core-ui[ui]:::android-library
   end
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;

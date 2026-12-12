@@ -1,4 +1,4 @@
-# `:feature:home`
+# `:feature-home`
 
 <!--region graph-->
 > [!TIP]
@@ -13,33 +13,33 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:di[di]:::jvm
-    :core:ui[ui]:::android-library
-    :core:utils[utils]:::jvm
+    :core-di[di]:::jvm
+    :core-ui[ui]:::android-library
+    :core-utils[utils]:::jvm
   end
   subgraph :domain [domain]
     direction TB
-    :domain:dice[dice]:::jvm
-    :domain:settings[settings]:::jvm
+    :domain-dice[dice]:::jvm
+    :domain-settings[settings]:::jvm
   end
   subgraph :feature [feature]
     direction TB
-    :feature:home[home]:::jvm
-    :feature:licenses[licenses]:::jvm
+    :feature-home[home]:::jvm
+    :feature-licenses[licenses]:::jvm
   end
-  subgraph :feature:home [home]
+  subgraph :feature-home [home]
     direction TB
-    :feature:home:impl[impl]:::android-library
+    :feature-home-impl[impl]:::android-library
   end
 
-  :core:utils -.-> :core:di
-  :feature:home:impl -.-> :core:di
-  :feature:home:impl -.-> :core:ui
-  :feature:home:impl -.-> :core:utils
-  :feature:home:impl ---> :domain:dice
-  :feature:home:impl ---> :domain:settings
-  :feature:home:impl ---> :feature:home
-  :feature:home:impl -.-> :feature:licenses
+  :core-utils -.-> :core-di
+  :feature-home-impl -.-> :core-di
+  :feature-home-impl -.-> :core-ui
+  :feature-home-impl -.-> :core-utils
+  :feature-home-impl ---> :domain-dice
+  :feature-home-impl ---> :domain-settings
+  :feature-home-impl ---> :feature-home
+  :feature-home-impl -.-> :feature-licenses
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;
 classDef android-library fill:#3BD482,stroke:#fff,stroke-width:2px,color:#fff;

@@ -252,7 +252,7 @@ private object MermaidBuilder {
         )
     }
 
-    // :feature:home[home]:::android-library
+    // :feature-home[home]:::android-library
     private fun String.aliasWithType(indent: Int, pluginType: PluginType): String = buildString {
         append(" ".repeat(indent))
         append(this@aliasWithType)
@@ -260,7 +260,7 @@ private object MermaidBuilder {
         append(pluginType.ref)
     }
 
-    // :app -.-> :feature:home
+    // :app -.-> :feature-home
     private fun Triple<String, String, String>.link(indent: Int) = buildString {
         append(" ".repeat(indent))
         append(first).append(" ")

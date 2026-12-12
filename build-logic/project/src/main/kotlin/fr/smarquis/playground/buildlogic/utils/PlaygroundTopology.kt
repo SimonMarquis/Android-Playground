@@ -36,11 +36,11 @@ internal object PlaygroundTopology {
 
     val IGNORED_DEPENDENCIES = setOf(":platform", ":lint")
     val RULES = mapOf(
-        ":app".rules(":profiling", ":feature:.*", ":core:.*", ":domain:.*", ":data:.*"),
-        ":core:.*".rules(":core:.*"),
-        ":data:.*".rules(":domain:.*", ":core:.*"),
-        ":feature:.*".rules(":domain:.*", ":core:.*"),
-        ":feature:[^:]+:impl".rules(":feature:[^:]+$"),
+        ":app".rules(":profiling", ":feature-.*", ":core-.*", ":domain-.*", ":data-.*"),
+        ":core-.*".rules(":core-.*"),
+        ":data-.*".rules(":domain-.*", ":core-.*"),
+        ":feature-.*".rules(":domain-.*", ":core-.*"),
+        ":feature-[^:]+-impl".rules(":feature-[^:]+$"),
         ":profiling".rules(":app"),
     )
 

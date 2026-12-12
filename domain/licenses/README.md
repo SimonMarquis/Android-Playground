@@ -1,4 +1,4 @@
-# `:domain:licenses`
+# `:domain-licenses`
 
 <!--region graph-->
 > [!TIP]
@@ -13,7 +13,7 @@ config:
 graph TB
   subgraph :domain [domain]
     direction TB
-    :domain:licenses[licenses]:::jvm
+    :domain-licenses[licenses]:::jvm
   end
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;

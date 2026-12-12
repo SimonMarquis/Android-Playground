@@ -131,76 +131,76 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:android[android]:::android-library
-    :core:datastore[datastore]:::jvm
-    :core:di[di]:::jvm
-    :core:ui[ui]:::android-library
-    :core:utils[utils]:::jvm
+    :core-android[android]:::android-library
+    :core-datastore[datastore]:::jvm
+    :core-di[di]:::jvm
+    :core-ui[ui]:::android-library
+    :core-utils[utils]:::jvm
   end
   subgraph :domain [domain]
     direction TB
-    :domain:dice[dice]:::jvm
-    :domain:licenses[licenses]:::jvm
-    :domain:settings[settings]:::jvm
+    :domain-dice[dice]:::jvm
+    :domain-licenses[licenses]:::jvm
+    :domain-settings[settings]:::jvm
   end
   subgraph :data [data]
     direction TB
-    :data:dice[dice]:::jvm
-    :data:licenses[licenses]:::jvm
-    :data:settings[settings]:::jvm
+    :data-dice[dice]:::jvm
+    :data-licenses[licenses]:::jvm
+    :data-settings[settings]:::jvm
   end
   subgraph :feature [feature]
     direction TB
-    :feature:home[home]:::jvm
-    :feature:licenses[licenses]:::jvm
+    :feature-home[home]:::jvm
+    :feature-licenses[licenses]:::jvm
   end
-  subgraph :feature:home [home]
+  subgraph :feature-home [home]
     direction TB
-    :feature:home:impl[impl]:::android-library
+    :feature-home-impl[impl]:::android-library
   end
-  subgraph :feature:licenses [licenses]
+  subgraph :feature-licenses [licenses]
     direction TB
-    :feature:licenses:impl[impl]:::android-library
+    :feature-licenses-impl[impl]:::android-library
   end
   :profiling[profiling]:::android-test
   :app[app]:::android-application
 
-  :app -.-> :core:android
-  :app -.-> :core:datastore
-  :app -.-> :core:di
-  :app -.-> :core:ui
-  :app -.-> :core:utils
-  :app -.-> :data:dice
-  :app -.-> :data:licenses
-  :app -.-> :data:settings
-  :app -.-> :domain:dice
-  :app -.-> :domain:licenses
-  :app -.-> :domain:settings
-  :app -.-> :feature:home:impl
-  :app -.-> :feature:licenses:impl
+  :app -.-> :core-android
+  :app -.-> :core-datastore
+  :app -.-> :core-di
+  :app -.-> :core-ui
+  :app -.-> :core-utils
+  :app -.-> :data-dice
+  :app -.-> :data-licenses
+  :app -.-> :data-settings
+  :app -.-> :domain-dice
+  :app -.-> :domain-licenses
+  :app -.-> :domain-settings
+  :app -.-> :feature-home-impl
+  :app -.-> :feature-licenses-impl
   :app -.->|baselineProfile| :profiling
-  :core:android -.-> :core:di
-  :core:datastore -.-> :core:di
-  :core:utils -.-> :core:di
-  :data:dice -.-> :core:datastore
-  :data:dice -.-> :core:di
-  :data:dice ---> :domain:dice
-  :data:licenses -.-> :core:di
-  :data:licenses ---> :domain:licenses
-  :data:settings -.-> :core:datastore
-  :data:settings ---> :domain:settings
-  :feature:home:impl -.-> :core:di
-  :feature:home:impl -.-> :core:ui
-  :feature:home:impl -.-> :core:utils
-  :feature:home:impl ---> :domain:dice
-  :feature:home:impl ---> :domain:settings
-  :feature:home:impl ---> :feature:home
-  :feature:home:impl -.-> :feature:licenses
-  :feature:licenses:impl -.-> :core:di
-  :feature:licenses:impl -.-> :core:ui
-  :feature:licenses:impl -.-> :core:utils
-  :feature:licenses:impl ---> :domain:licenses
-  :feature:licenses:impl ---> :feature:licenses
+  :core-android -.-> :core-di
+  :core-datastore -.-> :core-di
+  :core-utils -.-> :core-di
+  :data-dice -.-> :core-datastore
+  :data-dice -.-> :core-di
+  :data-dice ---> :domain-dice
+  :data-licenses -.-> :core-di
+  :data-licenses ---> :domain-licenses
+  :data-settings -.-> :core-datastore
+  :data-settings ---> :domain-settings
+  :feature-home-impl -.-> :core-di
+  :feature-home-impl -.-> :core-ui
+  :feature-home-impl -.-> :core-utils
+  :feature-home-impl ---> :domain-dice
+  :feature-home-impl ---> :domain-settings
+  :feature-home-impl ---> :feature-home
+  :feature-home-impl -.-> :feature-licenses
+  :feature-licenses-impl -.-> :core-di
+  :feature-licenses-impl -.-> :core-ui
+  :feature-licenses-impl -.-> :core-utils
+  :feature-licenses-impl ---> :domain-licenses
+  :feature-licenses-impl ---> :feature-licenses
   :profiling -.->|testedApks| :app
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;

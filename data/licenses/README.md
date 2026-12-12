@@ -1,4 +1,4 @@
-# `:data:licenses`
+# `:data-licenses`
 
 <!--region graph-->
 > [!TIP]
@@ -13,19 +13,19 @@ config:
 graph TB
   subgraph :data [data]
     direction TB
-    :data:licenses[licenses]:::jvm
+    :data-licenses[licenses]:::jvm
   end
   subgraph :domain [domain]
     direction TB
-    :domain:licenses[licenses]:::jvm
+    :domain-licenses[licenses]:::jvm
   end
   subgraph :core [core]
     direction TB
-    :core:di[di]:::jvm
+    :core-di[di]:::jvm
   end
 
-  :data:licenses -.-> :core:di
-  :data:licenses ---> :domain:licenses
+  :data-licenses -.-> :core-di
+  :data-licenses ---> :domain-licenses
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;
 classDef android-library fill:#3BD482,stroke:#fff,stroke-width:2px,color:#fff;
