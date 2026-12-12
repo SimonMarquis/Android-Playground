@@ -17,6 +17,7 @@ import fr.smarquis.playground.buildlogic.isCi
 import fr.smarquis.playground.buildlogic.libs
 import fr.smarquis.playground.buildlogic.playground
 import org.gradle.api.Project
+import org.gradle.api.logging.Logging
 import org.gradle.api.tasks.testing.Test
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 import org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED
@@ -37,6 +38,8 @@ internal object PlaygroundUnitTests {
     private const val COMPILE_CI_UNIT_TEST_NAME = "compileCiUnitTest"
     private const val LOG = "PlaygroundUnitTests:"
 
+    private val logger = Logging.getLogger(PlaygroundUnitTests::class.java)
+
     fun configureSubproject(project: Project) = with(project) {
         if (isAndroidTest) return@with // Android Test modules are special, they don't have tests...
         pluginManager.withPlugin("com.android.base") {
@@ -51,7 +54,7 @@ internal object PlaygroundUnitTests {
     }
 
     private fun Project.createJvmCiUnitTestTask() {
-        logger.debug("{} Creating CI unit test tasks for project '{}'", LOG, this)
+        this@PlaygroundUnitTests.logger.debug("{} Creating CI unit test tasks for project '{}'", LOG, this)
         val ciUnitTest = registerCiUnitTestTask(
             name = CI_UNIT_TEST_TASK_NAME,
             dependencyTaskName = "test",
@@ -67,7 +70,7 @@ internal object PlaygroundUnitTests {
         val variant = playground().ciUnitTestVariant.get()
         val variantUnitTestTaskName = "test${variant.capitalized()}UnitTest"
         val variantCompileUnitTestTaskName = "compile${variant.capitalized()}UnitTestSources"
-        logger.debug("{} Creating CI unit test tasks for project '{}' and variant '{}'", LOG, this, variant)
+        this@PlaygroundUnitTests.logger.debug("{} Creating CI unit test tasks for project '{}' and variant '{}'", LOG, this, variant)
         val ciUnitTest = registerCiUnitTestTask(
             name = CI_UNIT_TEST_TASK_NAME,
             dependencyTaskName = variantUnitTestTaskName,

@@ -2,12 +2,16 @@ package fr.smarquis.playground.buildlogic.utils
 
 import fr.smarquis.playground.buildlogic.PlaygroundExtension
 import org.gradle.api.initialization.Settings
+import org.gradle.api.logging.Logging
 
 internal object Lifecycle {
+
+    private val logger = Logging.getLogger(Lifecycle::class.java)
+
     @Suppress("UnstableApiUsage")
     fun configure(settings: Settings) = with(settings) {
         gradle.lifecycle.beforeProject {
-            logger.lifecycle("🏗️ Configuring $this")
+            this@Lifecycle.logger.lifecycle("🏗️ Configuring $this")
             pluginManager.apply("base")
             pluginManager.apply("playground.project")
         }

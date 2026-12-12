@@ -11,6 +11,7 @@ import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ProjectDependency
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.logging.Logging
 import org.gradle.api.problems.Problems
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.SetProperty
@@ -31,6 +32,8 @@ internal object PlaygroundTopology {
     const val LOG = "PlaygroundTopology:"
     private const val TASK_NAME = "topologyCheck"
 
+    private val logger = Logging.getLogger(PlaygroundTopology::class.java)
+
     val IGNORED_DEPENDENCIES = setOf(":platform", ":lint")
     val RULES = mapOf(
         ":app".rules(":profiling", ":feature:.*", ":core:.*", ":domain:.*", ":data:.*"),
@@ -47,7 +50,7 @@ internal object PlaygroundTopology {
 
     @Suppress("UnstableApiUsage")
     fun configureProject(project: Project) = with(project) {
-        logger.debug("{} Creating $TASK_NAME task for project '{}'", LOG, this)
+        this@PlaygroundTopology.logger.debug("{} Creating $TASK_NAME task for project '{}'", LOG, this)
         tasks.register<CheckTopologyTask>(TASK_NAME) {
             projectPath = isolated.path
             projectBuildFile.set(buildFile)
