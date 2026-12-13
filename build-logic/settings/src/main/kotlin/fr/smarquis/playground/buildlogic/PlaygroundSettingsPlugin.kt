@@ -1,6 +1,7 @@
 package fr.smarquis.playground.buildlogic
 
 import fr.smarquis.playground.buildlogic.PlaygroundSettingsPlugin.Companion.logger
+import fr.smarquis.playground.buildlogic.utils.Android
 import fr.smarquis.playground.buildlogic.utils.BuildCache
 import fr.smarquis.playground.buildlogic.utils.Develocity
 import fr.smarquis.playground.buildlogic.utils.Lifecycle
@@ -22,6 +23,7 @@ internal class PlaygroundSettingsPlugin : Plugin<Settings> {
         Develocity.configure(this)
         BuildCache.configure(this)
         VersionCatalog.configure(this)
+        Android.configure(this)
         Lifecycle.configure(this)
 
         checkJavaVersion()
