@@ -22,7 +22,7 @@ jobs:
     if: contains(fromJson(vars.AUTHORIZED_ACTORS || '[]'), github.actor)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           lfs: true
           persist-credentials: false
@@ -41,7 +41,7 @@ jobs:
 
       - run: ./gradlew cleanRecordScreenshots
 
-      - uses: SimonMarquis/setup-github-app-as-bot@v1
+      - uses: SimonMarquis/setup-github-app-as-bot@a778f68e0790a7d0dbebc9fbc2187048026b1a15 # v1
         with:
           client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}

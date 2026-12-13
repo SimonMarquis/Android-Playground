@@ -5,14 +5,14 @@ runs:
   using: composite
   steps:
     - name: Archive HTML report
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: paparazzi-html
         path: '**/build/reports/paparazzi'
         if-no-files-found: ignore
     - name: Archive failures & deltas
       id: artifact-failures-and-deltas
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: paparazzi-failures
         path: '**/build/paparazzi/failures/*/*.png'
