@@ -20,7 +20,6 @@ import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.problems.Problems
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
-import org.gradle.api.tasks.Copy
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.OutputDirectory
@@ -31,6 +30,7 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.language.base.plugins.LifecycleBasePlugin.VERIFICATION_GROUP
 import org.gradle.process.ExecOperations
+import org.gradle.work.DisableCachingByDefault
 import javax.inject.Inject
 import kotlin.text.RegexOption.MULTILINE
 
@@ -70,17 +70,15 @@ internal object PlaygroundBadging {
             badging = layout.buildDirectory.file("outputs/apk_from_bundle/${variant.name}/${variant.name}-badging.txt")
         }
 
-        val updateBadgingTaskName = "update${capitalizedVariantName}Badging"
-        tasks.register<Copy>(updateBadgingTaskName) {
-            description = "Copies the generated badging file into the main project directory."
-            from(generateBadging.map { it.badging })
-            into(layout.projectDirectory)
+        val updateBadgingTask = tasks.register<UpdateBadgingTask>("update${capitalizedVariantName}Badging") {
+            generatedBadging = generateBadging.flatMap { it.badging }
+            goldenBadging = layout.projectDirectory.file("${variant.name}-badging.txt")
         }
 
         val checkBadgingTask = tasks.register<CheckBadgingTask>("check${capitalizedVariantName}Badging") {
             goldenBadging = layout.projectDirectory.file("${variant.name}-badging.txt")
             generatedBadging = generateBadging.flatMap { it.badging }
-            updateTask = updateBadgingTaskName
+            updateTask = updateBadgingTask.name
             output = layout.buildDirectory.dir("intermediates/$name")
         }
 
@@ -132,6 +130,26 @@ internal abstract class GenerateBadgingTask : DefaultTask() {
                 .let(::writeText)
         }
     }
+}
+
+/** Not a `Copy` into the project directory, which would declare the whole directory (including `build/`) as its output. */
+@DisableCachingByDefault(because = "Not worth caching")
+internal abstract class UpdateBadgingTask : DefaultTask() {
+
+    override fun getDescription() = "Copies the generated badging file into the project directory."
+
+    @get:PathSensitive(NONE)
+    @get:InputFile
+    abstract val generatedBadging: RegularFileProperty
+
+    @get:OutputFile
+    abstract val goldenBadging: RegularFileProperty
+
+    @TaskAction
+    fun taskAction() {
+        generatedBadging.get().asFile.copyTo(goldenBadging.get().asFile, overwrite = true)
+    }
+
 }
 
 @Suppress("UnstableApiUsage")
