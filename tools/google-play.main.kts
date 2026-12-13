@@ -1,7 +1,7 @@
 #!/usr/bin/env kotlin
 
 @file:DependsOn("com.github.ajalt.clikt:clikt-jvm:5.2.1")
-@file:DependsOn("com.google.apis:google-api-services-androidpublisher:v3-rev20250903-2.0.0")
+@file:DependsOn("com.google.apis:google-api-services-androidpublisher:v3-rev20261208-2.9.4")
 
 import com.github.ajalt.clikt.core.CliktCommand
 import com.github.ajalt.clikt.core.Context
