@@ -1,4 +1,4 @@
-FROM eclipse-temurin:27
+FROM eclipse-temurin:27@sha256:aa7488aba88894cbf34bd8f278353741e7382aaa8e53599a21b74dde45bf5351
 
 LABEL maintainer="Simon Marquis <contact@simon-marquis.fr>"
 LABEL description="A Docker image for Android devs."

@@ -20,7 +20,7 @@ jobs:
       github.repository == github.event.pull_request.head.repo.full_name &&
       startsWith(github.head_ref, 'renovate-self-hosted/')
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           lfs: true
           ref: ${{ github.head_ref }}
@@ -32,7 +32,7 @@ jobs:
       - uses: $/.github/actions/setup-gradle-properties
 
       - id: setup-bot
-        uses: SimonMarquis/setup-github-app-as-bot@v1
+        uses: SimonMarquis/setup-github-app-as-bot@a778f68e0790a7d0dbebc9fbc2187048026b1a15 # v1
         with:
           client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}

@@ -27,7 +27,7 @@ jobs:
     env:
       GIT_REPO: "file://$GITHUB_WORKSPACE"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           lfs: true
           persist-credentials: false
@@ -67,7 +67,7 @@ jobs:
   build-configuration-compatibility:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           lfs: true
           persist-credentials: false
