@@ -8,7 +8,7 @@ playground {
             implementation(libs.androidx.profileinstaller)
             implementation(libs.kotlinx.coroutines.guava)
             implementation(libs.metrox.viewmodel)
-            implementation(project(":core:di"))
+            implementation(project(":core-di"))
         }
     }
 }

@@ -1,4 +1,4 @@
-# `:data:settings`
+# `:data-settings`
 
 <!--region graph-->
 > [!TIP]
@@ -13,21 +13,21 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:datastore[datastore]:::jvm
-    :core:di[di]:::jvm
+    :core-datastore[datastore]:::jvm
+    :core-di[di]:::jvm
   end
   subgraph :data [data]
     direction TB
-    :data:settings[settings]:::jvm
+    :data-settings[settings]:::jvm
   end
   subgraph :domain [domain]
     direction TB
-    :domain:settings[settings]:::jvm
+    :domain-settings[settings]:::jvm
   end
 
-  :core:datastore -.-> :core:di
-  :data:settings -.-> :core:datastore
-  :data:settings ---> :domain:settings
+  :core-datastore -.-> :core-di
+  :data-settings -.-> :core-datastore
+  :data-settings ---> :domain-settings
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;
 classDef android-library fill:#3BD482,stroke:#fff,stroke-width:2px,color:#fff;

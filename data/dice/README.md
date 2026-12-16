@@ -1,4 +1,4 @@
-# `:data:dice`
+# `:data-dice`
 
 <!--region graph-->
 > [!TIP]
@@ -13,22 +13,22 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:datastore[datastore]:::jvm
-    :core:di[di]:::jvm
+    :core-datastore[datastore]:::jvm
+    :core-di[di]:::jvm
   end
   subgraph :data [data]
     direction TB
-    :data:dice[dice]:::jvm
+    :data-dice[dice]:::jvm
   end
   subgraph :domain [domain]
     direction TB
-    :domain:dice[dice]:::jvm
+    :domain-dice[dice]:::jvm
   end
 
-  :core:datastore -.-> :core:di
-  :data:dice -.-> :core:datastore
-  :data:dice -.-> :core:di
-  :data:dice ---> :domain:dice
+  :core-datastore -.-> :core-di
+  :data-dice -.-> :core-datastore
+  :data-dice -.-> :core-di
+  :data-dice ---> :domain-dice
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;
 classDef android-library fill:#3BD482,stroke:#fff,stroke-width:2px,color:#fff;

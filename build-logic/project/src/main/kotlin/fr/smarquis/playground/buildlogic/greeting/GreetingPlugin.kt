@@ -8,6 +8,8 @@ public class GreetingPlugin public constructor() : Plugin<Project> {
         val extension = project.extensions.create("greeting", GreetingExtension::class.java)
         extension.who.convention("World")
         project.tasks.register("greeting", GreetingTask::class.java) {
+            group = "examples"
+            description = "Prints a greeting message."
             who.convention(extension.who)
         }
     }

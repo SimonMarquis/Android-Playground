@@ -1,4 +1,4 @@
-# `:core:datastore`
+# `:core-datastore`
 
 <!--region graph-->
 > [!TIP]
@@ -13,11 +13,11 @@ config:
 graph TB
   subgraph :core [core]
     direction TB
-    :core:datastore[datastore]:::jvm
-    :core:di[di]:::jvm
+    :core-datastore[datastore]:::jvm
+    :core-di[di]:::jvm
   end
 
-  :core:datastore -.-> :core:di
+  :core-datastore -.-> :core-di
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;
 classDef android-library fill:#3BD482,stroke:#fff,stroke-width:2px,color:#fff;
