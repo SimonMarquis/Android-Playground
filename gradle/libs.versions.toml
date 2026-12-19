@@ -13,7 +13,7 @@ androidx-lifecycle = "2.11.1"
 kgp = "2.5.0"
 metro = "1.6.1"
 navigation3 = "1.2.2"
-paparazzi = "2.0.0-alpha05.1"
+paparazzi = "2.0.0-SNAPSHOT"
 
 [bundles]
 
