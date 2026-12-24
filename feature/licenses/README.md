@@ -1,4 +1,4 @@
-# `:feature:licenses`
+# `:feature-licenses`
 
 <!--region graph-->
 > [!TIP]
@@ -13,7 +13,7 @@ config:
 graph TB
   subgraph :feature [feature]
     direction TB
-    :feature:licenses[licenses]:::jvm
+    :feature-licenses[licenses]:::jvm
   end
 
 classDef android-application fill:#2C4162,stroke:#fff,stroke-width:2px,color:#fff;

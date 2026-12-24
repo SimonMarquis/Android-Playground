@@ -1,9 +1,11 @@
 package fr.smarquis.playground.buildlogic.utils
 
-import fr.smarquis.playground.buildlogic.PlaygroundSettingsPlugin.Companion.logger
 import org.gradle.api.initialization.Settings
+import org.gradle.api.logging.Logging
 
 internal object VersionCatalog {
+
+    private val logger = Logging.getLogger(VersionCatalog::class.java)
 
     /**
      * Override Gradle Catalog versions:

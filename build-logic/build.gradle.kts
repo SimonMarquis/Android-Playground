@@ -1,4 +1,8 @@
+import org.gradle.language.base.plugins.LifecycleBasePlugin
+
 tasks.register("ciLint") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Global lifecycle task to run all ciLint tasks."
     dependsOn(":project:lint", ":settings:lint")
 }
 
