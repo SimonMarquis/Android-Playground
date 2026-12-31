@@ -107,6 +107,7 @@
          </trusted-key>
          <trusted-key id="CF4B3A3F53BEF9A2CE2CBFB895962C5E716C39AA" group="com.autonomousapps"/>
          <trusted-key id="DBD744ACE7ADE6AA50DD591F66B50994442D2D40" group="^com[.]squareup($|([.].*))" regex="true"/>
+         <trusted-key id="E2879931BCA1A42E55F2D64DD9B2DFBD9F3298BA" group="com.gradle"/>
          <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx"/>
          <trusted-key id="EB1B3DE71713C9EC2E87CC26EE92349AD86DE446" group="com.google.j2objc" name="j2objc-annotations"/>
@@ -423,6 +424,11 @@
       <component group="com.googlecode.juniversalchardet" name="juniversalchardet" version="1.0.3">
          <artifact name="juniversalchardet-1.0.3.jar">
             <pgp value="31BAE2E51D95E0F8AD9B7BCC40A3C4432BD7308C"/>
+         </artifact>
+      </component>
+      <component group="com.gradle" name="common-custom-user-data-gradle-plugin" version="2.8.1">
+         <artifact name="common-custom-user-data-gradle-plugin-2.8.1.jar">
+            <pgp value="E2879931BCA1A42E55F2D64DD9B2DFBD9F3298BA"/>
          </artifact>
       </component>
       <component group="com.gradle" name="develocity-gradle-plugin" version="4.6.2">
